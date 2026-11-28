@@ -7,8 +7,8 @@ AlmaBetter Machine Learning capstone project (classification).
 Only **1.57%** of machines in the data fail. A model that never predicts a failure would still be 98% accurate, so the project is built around **recall, F2-score and PR-AUC** instead of accuracy.
 
 ## Dataset
-- `data/train.csv.zip` has 136,429 labelled readings: product type (L/M/H), air and process temperature, rotational speed, torque, tool wear, `Machine failure`, and 5 failure-mode flags.
-- `data/test.csv.zip` has 90,954 unlabelled readings, used only for the final predictions.
+- `data/train.csv` has 136,429 labelled readings: product type (L/M/H), air and process temperature, rotational speed, torque, tool wear, `Machine failure`, and 5 failure-mode flags.
+- `data/test.csv` has 90,954 unlabelled readings, used only for the final predictions.
 
 ## Approach
 1. Cleaning: removed 1,134 duplicate rows, renamed columns, and excluded the failure-mode flags (they are only known after a failure, so using them would be data leakage).
@@ -35,7 +35,7 @@ The final model catches **63% of failures**, and **38% of its alerts are real fa
 - L-type products cause most overstrain failures.
 
 ## How to run
-Open `Tata_Steel_Machine_Failure_Prediction.ipynb` in Google Colab and choose **Runtime → Run all**. The notebook loads the zipped CSVs from this repo's `data/` folder automatically (pandas unzips them).
+Open `Tata_Steel_Machine_Failure_Prediction.ipynb` in Google Colab and choose **Runtime → Run all**. The notebook loads the CSVs from this repo's `data/` folder automatically.
 
 ## Tech stack
 Python, pandas, NumPy, Matplotlib, Seaborn, SciPy, scikit-learn, XGBoost, LightGBM, imbalanced-learn, SHAP, joblib
